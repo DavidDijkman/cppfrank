@@ -2,6 +2,7 @@
 #define INCLUDED_NUMBERS_H_
 
 #include <iosfwd>
+#include <initializer_list>
 
 class Numbers
 {

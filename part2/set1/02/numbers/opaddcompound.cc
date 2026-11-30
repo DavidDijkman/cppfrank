@@ -1,6 +1,6 @@
 #include "numbers.ih"
 
-Numbers &Numbers::operator+=(Numbers const &other);
+Numbers &Numbers::operator+=(Numbers const &other)
 {
     if (d_size != other.d_size)
     {
