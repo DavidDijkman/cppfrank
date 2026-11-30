@@ -1,7 +1,7 @@
 #ifndef INCLUDED_QUOTES_
 #define INCLUDED_QUOTES_
 
-#include <iostream>
+#include <iosfwd>
 #include <string>
 
 class Quotes
@@ -33,10 +33,6 @@ class Quotes
         static std::string format(std::string const &number);
 };
 
-std::ostream &operator<<(std::ostream &lvalue, Quotes const &rvalue)
-{
- return rvalue.insertInto(lvalue);
-}
-
+std::ostream &operator<<(std::ostream &out, Quotes const &quotes);
 
 #endif

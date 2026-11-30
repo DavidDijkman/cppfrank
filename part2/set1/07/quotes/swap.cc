@@ -1,7 +1,6 @@
 #include "quotes.ih"
 
-    // by 
-
-void Quotes::swap()
+void Quotes::swap(Quotes &other)
 {
+    d_number.swap(other.d_number);
 }
