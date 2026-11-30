@@ -2,7 +2,7 @@
 
 ostream &operator<<(ostream &out, Numbers const &numbers)
 {
-    for (size_t idx = 0; idx < numbers.d_size; ++idx)
+    for (size_t idx = 0; idx != numbers.d_size; ++idx)
     {
         if (idx != 0)   // no leading space.
             out << ' ';

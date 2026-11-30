@@ -1,0 +1,33 @@
+We are asked to create a program defining the namespaces First and Second,
+each declaring a function. 
+
+When we call fun, we find that the first namespace
+is called. This is due to Koenig lookup, which defines that the namespace of 
+arguments defines the namespcae of a function, in this case the First 
+namespace.
+
+We can call Second::fun by explicitly calling in the Second namespace:
+Second::fun()
+
+As described in slide 6, Koenig lookup allows to use
+cout << "hello" rather than std::operator<<(cout, "hello")
+The standard operator<< functions for std::string, they live in namespace std
+and hence we can use the convenient form. 
+
+When we declare a function void fun(First::Enum symbol) above main, we get
+the following output when compiling main.cc:
+
+main.cc: In function ‘int main()’:
+main.cc:27:8: error: call of overloaded ‘fun(First::Enum&)’ is ambiguous
+   27 |     fun(test);                          // Call in First namespace
+      |     ~~~^~~~~~
+main.cc:27:8: note: there are 2 candidates
+main.cc:22:6: note: candidate 1: ‘void fun(First::Enum)’
+   22 | void fun(First::Enum symbol);
+      |      ^~~
+main.cc:8:10: note: candidate 2: ‘void First::fun(Enum)’
+    8 |     void fun(Enum symbol)
+      |          ^~~
+
+So we get an ambiguity error, due to two candidates for the function fun(). 
+We need to qualify the call of fun to resolve this error. 

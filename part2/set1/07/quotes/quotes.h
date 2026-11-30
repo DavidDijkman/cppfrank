@@ -24,6 +24,7 @@ class Quotes
 
         void swap(Quotes &other);
         
+        // Function call operators defined in operator.cc   
         std::string operator()() const;
         std::string operator()(double number) const;
         std::string operator()(int number) const;

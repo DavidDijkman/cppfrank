@@ -1,6 +1,5 @@
 #include "numbers.h"
 
-#include <iosfwd>
 #include <ostream>
 
 using namespace std;

@@ -7,8 +7,8 @@ Numbers &Numbers::operator/=(int divisor)
         cerr << "Error: Division by zero\n";
         return *this;
     }
-
-    for (size_t idx = 0; idx < d_size; ++idx)
+                                        // Divide each element by the divisor
+    for (size_t idx = 0; idx != d_size; ++idx)
         d_nums[idx] /= divisor;
 
     return *this;

@@ -7,8 +7,8 @@ Numbers &Numbers::operator+=(Numbers const &other);
         cerr << "Error: Numbers have different sizes\n";
         return *this;
     }
-
-    for (size_t idx = 0; idx < d_size; ++idx)
+                                            // Add the number to each element
+    for (size_t idx = 0; idx != d_size; ++idx)
         d_nums[idx] += other.d_nums[idx];
 
     return *this;
