@@ -30,26 +30,27 @@ class Numbers
                                                 // operatorindex2.cc, rvalue
         int const &operator[](size_t index) const;      
 
+                                                // operatorinsertion.cc
         friend std::ostream &operator<<(std::ostream &out,
-                            Numbers const &numbers);  // operatorinsertion.cc
+                            Numbers const &numbers); 
         
         bool operator==(Numbers const &other);  // operatorequality.cc
         bool operator!=(Numbers const &other);  // operatorinequality.cc
 
         // Compound assignment operators
-        Numbers &operator+=(Numbers const &other); // 
-        Numbers &operator-=(Numbers const &other);
+        Numbers &operator+=(Numbers const &other); // opaddcompound.cc
+        Numbers &operator-=(Numbers const &other); // opsubcompound.cc
 
-        Numbers &operator*=(int factor);
-        Numbers &operator/=(int divisor);
+        Numbers &operator*=(int factor);        // opmultcompound.cc
+        Numbers &operator/=(int divisor);       // opdivcompound.cc
 
         // Binary arithmetic operators
-        Numbers operator+(Numbers const &other) const;
-        Numbers operator-(Numbers const &other) const;
+        Numbers operator+(Numbers const &other) const; // operatoradd.cc
+        Numbers operator-(Numbers const &other) const; // operatorsubtract.cc
 
-        Numbers operator*(int factor) const;
-        Numbers operator/(int divisor) const;
-
+        Numbers operator*(int factor) const;    // operatormult.cc
+        Numbers operator/(int divisor) const;   // operatordiv.cc
+        
         friend Numbers operator*(int factor, Numbers const &numbers);
             
     private:

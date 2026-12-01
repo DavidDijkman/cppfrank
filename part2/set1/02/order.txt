@@ -10,4 +10,3 @@ numbers/operatormultfriend.cc
 numbers/operatorsubtract.cc
 numbers/opmultcompound.cc
 numbers/opsubcompound.cc
-main.cc

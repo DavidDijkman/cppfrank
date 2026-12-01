@@ -29,9 +29,9 @@ class Numbers
         int &operator[](size_t index);          // operatorindex1.cc, lvalue
                                                 // operatorindex2.cc, rvalue
         int const &operator[](size_t index) const;      
-
+                                                // operatorinsertion.cc
         friend std::ostream &operator<<(std::ostream &out,
-                            Numbers const &numbers);  // operatorinsertion.cc
+                            Numbers const &numbers);  
         
         bool operator==(Numbers const &other);  // operatorequality.cc
         bool operator!=(Numbers const &other);  // operatorinequality.cc
