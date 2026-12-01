@@ -40,17 +40,17 @@ class Numbers
         Numbers &operator+=(Numbers const &other); // 
         Numbers &operator-=(Numbers const &other);
 
-        Numbers &operator*=(int value);
-        Numbers &operator/=(int value);
+        Numbers &operator*=(int factor);
+        Numbers &operator/=(int divisor);
 
         // Binary arithmetic operators
         Numbers operator+(Numbers const &other) const;
         Numbers operator-(Numbers const &other) const;
 
-        Numbers operator*(int value) const;
-        Numbers operator/(int value) const;
+        Numbers operator*(int factor) const;
+        Numbers operator/(int divisor) const;
 
-        friend Numbers operator*(int value, Numbers const &numbers);
+        friend Numbers operator*(int factor, Numbers const &numbers);
             
     private:
         // support members for this class, if any
