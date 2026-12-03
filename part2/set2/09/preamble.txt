@@ -1,0 +1,17 @@
+We are sked to create a class Demo, containing a default constructor, 
+constructor accepting int and a destructor. The destructor as a cerr statement
+and initially, the code gives the following output when the program is made as
+described in the exercise:
+
+caught 1
+main
+
+As seen, the destructor is never called. We can now fix the program, by 
+adding delegating to the default constructor. In this way, demo is a fully 
+constructed object, and when throw val executes, the fully constructed demo
+is destructed. 
+
+So, the order of constructors and destructors is the following:
+1. Demo(int) starts and delegates to Demo() (demo is fully constructed)
+2. Demo(int) runs
+3. Throwing the exception ends the constructor body, destructor is called
