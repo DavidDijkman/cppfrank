@@ -1,0 +1,5 @@
+Why does exit(3) need to be avoided? 
+Exit(3) terminates the program immediately without calling destructors. 
+This is the reasons why we want to use exceptions, to keep the code safe. 
+
+We illustrate this in the following example:
