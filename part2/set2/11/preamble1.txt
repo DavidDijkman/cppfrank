@@ -1,0 +1,27 @@
+When running main, we get this output:
+
+Catching by value
+copy constructor: 0x60739f6ad740 from 0x7ffdd4fb144e
+copy constructor: 0x7ffdd4fb144f from 0x60739f6ad740
+caught: 0x7ffdd4fb144f
+destructor: 0x7ffdd4fb144f
+destructor: 0x60739f6ad740
+Catching by reference
+copy constructor: 0x60739f6ad740 from 0x7ffdd4fb144e
+caught: 0x60739f6ad740
+destructor: 0x60739f6ad740
+Rethrowing with 'throw;'
+copy constructor: 0x60739f6ad740 from 0x7ffdd4fb144e
+inner caught: 0x60739f6ad740
+outer caught: 0x60739f6ad740
+destructor: 0x60739f6ad740
+destructor: 0x7ffdd4fb144e
+
+
+As observed, the copy constructor is called twice when catching value, in
+contrast to catching by reference. When throwing objects, catching by value
+results in a direct reference to the copy, whil catching by reference results
+in a reference to the original object. 
+
+When we look at 'throw', we observe that it results in throwing the currently
+available exception object.

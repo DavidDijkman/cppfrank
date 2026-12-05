@@ -10,7 +10,7 @@ struct Demo
     ~Demo();
 };
 
-Demo::Demo(int value)
+inline Demo::Demo(int value)
 try
 : 
     Demo()                  // ADDED: Delegating to the default constructor
@@ -22,7 +22,7 @@ catch (int val)
     std::cerr << "caught " << val << '\n';
 }
 
-Demo::~Demo()
+inline Demo::~Demo()
 {
     std::cerr << "~Demo destructor called\n";
 }
