@@ -1,0 +1,15 @@
+The constructor implementation is exception safe as long as the memory is
+allocated in a single statement in rawPointers with no subsequent logic or 
+allocations. This is because the allocation will either return a valid 
+pointer, or throw without allocating memory. If the allocation happens in 
+several distinct steps, it would be exception unsafe.
+
+You can fix any potentially unsafe scenarios by ensuring any other 
+initialization or allocation in the constructor happens within a try-catch
+block that cleans up the already allocated memory.
+
+The destructor of an object is only activated for a fully constructed object.
+If the default constructor fails, this means that no destructors are 
+activated. However, if the constructor calling the default constructor using 
+constructor delegation fails, the destructor is called, since the default 
+construtor has finished and made a fully constructed object.

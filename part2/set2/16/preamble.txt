@@ -1,0 +1,1 @@
+We are asked to mimic the behaviour noexcept, without using noexcept. This is achieved by calling the functions within a try-catch block. If any exception is thrown, the program is terminated.

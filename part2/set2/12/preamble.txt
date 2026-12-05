@@ -1,0 +1,4 @@
+We are asked to mimic a finally clause like in Java, as C++ has no support 
+for it. We implemented it as a nested try-catch block. When caught, the three 
+defined  exceptions from the exercise throw a size_t, which is caught by the 
+outer try-catch block to execute the "finally" code.

@@ -1,4 +1,4 @@
-We are sked to create a class Demo, containing a default constructor, 
+We are asked to create a class Demo, containing a default constructor, 
 constructor accepting int and a destructor. The destructor as a cerr statement
 and initially, the code gives the following output when the program is made as
 described in the exercise:
