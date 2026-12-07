@@ -1,0 +1,23 @@
+We are asked to answer questions about different forms of inheritance.
+
+There are three types of inheritance:
+Public: anyone can access
+Protected: Members of Base and of classes derived from Base
+Private: Members of Base only
+
+We are asked, what members can be accessed in the following cases for 
+different types of inheritance:
+
+--- Public inheritance ---
+Users of Derived: Public members of Base
+Designer of Derived: Public + Protected members of Base
+
+--- Protected inheritance ---
+Users of Derived: Nothing
+Designer of Derived: Public + Protected members of Base
+
+--- Private inheritance ---
+Users of Derived: Nothing
+Designer of Derived: Public + Protected members of Base
+
+So, private members of Base are always inaccessible.
