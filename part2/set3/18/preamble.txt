@@ -1,0 +1,4 @@
+We are asked to design a class Base and a class Derived. We are then asked to 
+examine the difference when calling Derived's constructors with calling the 
+Base constructor when calling derived's constructor.
+

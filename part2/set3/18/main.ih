@@ -1,0 +1,7 @@
+#include "base/base.h"
+#include "derived/derived.h"
+
+#include <iostream>
+#include <utility>
+
+using namespace std;
