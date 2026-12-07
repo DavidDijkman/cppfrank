@@ -1,3 +1,7 @@
 preamble.txt
+fun.h
+resource.h
+main.ih
+fun.cc
 main.cc
 preamble1.txt

@@ -1,1 +1,5 @@
-We designed a simple demo program below which helps us answer the questions:
+We designed a simple demo program below in order to explain the difference
+in behaviour between catching references and catching objects. 
+
+We are asked to show that catching objects results in additional copies, as 
+well as showing that throwing will throw copies. We then need to answer,   

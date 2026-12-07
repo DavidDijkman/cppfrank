@@ -6,7 +6,7 @@
 struct Demo
 {
     Demo() = default;
-    explicit Demo(int value);
+    Demo(int value);
     ~Demo();
 };
 
