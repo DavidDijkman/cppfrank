@@ -1,6 +1,8 @@
+class Arg;
+
 class Process
 {
     public:
-        Process(Arg const &arg);
+        Process(Arg const &arg); // process1.cc
         void run();
 };
