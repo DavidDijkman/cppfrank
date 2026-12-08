@@ -17,23 +17,23 @@ try                                 // first try to catch calls to "finally"
         else 
             throw invalid_argument{"Lorem ipsum"};    
     }
-    catch (const string &ex)
+    catch (string const &ex)
     {
         cerr << "No arguments; \"" << ex << "\"\n";
-        throw size_t{1};                            // throw for "finally"
+        throw 1;                            // throw for "finally"
     }
-    catch (size_t &ex)
+    catch (size_t ex)
     {
         cerr << "Value: \"" << ex << "\"\n";
-        throw size_t{2};                            // throw for "finally"
+        throw 2;                            // throw for "finally"
     }
     catch (const invalid_argument& ex)
     {
         cerr << "Exception's what: \"" << ex.what() << "\"\n";
-        throw size_t{3};                            // throw for "finally"
+        throw 3;                            // throw for "finally"
     }
 }
-catch (size_t &ex)
+catch (int ex)
 {
     cerr << "Finally: always used, called from catch clause " << ex << '\n';
 }
