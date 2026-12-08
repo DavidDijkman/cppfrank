@@ -1,4 +1,6 @@
 preamble.txt
+works.cc
+fails.cc
 showexcepts/showexcepts.h
 showexcepts/showexcepts.ih
 showexcepts/asnoexcept.cc
