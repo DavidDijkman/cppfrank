@@ -12,10 +12,10 @@ try                                 // first try to catch calls to "finally"
         if (argc < 2)
             throw string{"need an argument"};
                                     // check and throw first digit as size_t
-        else if (isdigit(static_cast<char>(argv[1][0])))
+        if (isdigit(argv[1][0]))
             throw static_cast<size_t>(argv[1][0] - '0');
-        else 
-            throw invalid_argument{"Lorem ipsum"};    
+        
+        throw invalid_argument{"Lorem ipsum"};    
     }
     catch (string const &ex)
     {
