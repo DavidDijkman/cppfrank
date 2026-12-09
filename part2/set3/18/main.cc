@@ -6,8 +6,4 @@ int main()
     Derived d2(d1);
     Derived d3(std::move(d1));
                                         // Caling Base's constructors
-    Base b1;    
-    Base b2(b1);
-    Base b3(std::move(b1));
-    return 0;
 }

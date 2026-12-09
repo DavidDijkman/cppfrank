@@ -11,10 +11,6 @@ class Derived : public Base
         Derived(Derived &&tmp);
         ~Derived();
 
-                                // Version 2: Calling Base's constructors
-        // Derived() : Base() 
-        // Derived(Derived const &other) : Base(other) 
-        // Derived(Derived &&tmp) : Base(std::move(tmp)) 
     private:
 };
         

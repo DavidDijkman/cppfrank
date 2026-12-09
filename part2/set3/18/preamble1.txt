@@ -1,0 +1,43 @@
+Now, by leaving the three constructors empty and make them have no 
+initializers, when we run main we obtain the following output:
+
+Base::Base()
+Derived::Derived()
+Base::Base()
+Derived::Derived(Derived const &other)
+Base::Base()
+Derived::Derived(Derived &&tmp)
+Derived::~Derived()
+Derived::~Derived()
+Derived::~Derived()
+
+We observe, that each Derived message is preceded by Base::Base(), confirming
+that the base part is constructed first. All constructors of Derived call
+Base::Base(), the default constructor.
+
+Now, when we uncomment the initializers, we obtain the following output:
+
+Base::Base()
+Derived::Derived()
+Base::Base(Base const &)
+Derived::Derived(Derived const &other)
+Base::Base(Base &&tmp)
+Derived::Derived(Derived &&tmp)
+Derived::~Derived()
+Derived::~Derived()
+Derived::~Derived()
+
+We now observe, that instead of the default constructor, the copy and move 
+constructors of Base are called. 
+
+
+In real life, to ensure Derived's copy constructor calls Base's move 
+constructor, we instead write in Derived's copy construtcor:
+    Base(move(const_cast<Derived &>(other)))
+Here, move is used to turn the lvalue into an rvalue. The, const_cast removes
+the const such it can bind to Base &&
+
+
+In real life, to ensure Derived's move constructor calls Base's copy 
+constructor, we instead write in Derived's move constructor:
+    Base(tmp)
