@@ -1,7 +1,8 @@
+preamble1.txt
 preamble.txt
+resource/resource.h
+resource/resourcedestruct.cc
 fun.h
-resource.h
 main.ih
 fun.cc
 main.cc
-preamble1.txt

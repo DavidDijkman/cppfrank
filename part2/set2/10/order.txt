@@ -1,6 +1,9 @@
 preamble.txt
 -arg/arg.h
+-arg/instance.cc
 -process/process.h
+-process/process1.cc
+-process/run.cc
 main.ih
 handleException.cc
 main.cc

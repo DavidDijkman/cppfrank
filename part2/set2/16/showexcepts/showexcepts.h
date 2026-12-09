@@ -6,10 +6,10 @@ class ShowExcepts
     int d_id;
     void (*d_function)();
 
-public:
-    ShowExcepts(int id, void (*function)());
+    public:
+        ShowExcepts(int id, void (*function)());
 
-    void asNoexcept();
+        void asNoexcept();
 };
 
 #endif

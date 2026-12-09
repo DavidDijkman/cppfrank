@@ -1,20 +1,11 @@
-#include <stdexcept>
 #include <iostream>
 
 #include "showexcepts/showexcepts.h"
 
+void works();
+void fails();
+
 using namespace std;
-
-void works()    // two sample functions are created
-{
-    cout << "Function works!\n";
-}
-
-void fails()    // the second throws an error
-{
-    cout << "Function throws!\n";
-    throw runtime_error{"Error"};
-}
 
 int main()
 {

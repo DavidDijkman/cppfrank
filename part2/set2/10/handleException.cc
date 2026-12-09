@@ -7,6 +7,7 @@ try
 }
 catch (int value)               // usage(): 0 for -h, 1 for bad arguments
 {
+    cerr << "Value: " << value << '\n';
     return value;
 }
 catch (string const &msg)               // Cannot read file, return 1

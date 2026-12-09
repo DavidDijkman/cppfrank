@@ -3,4 +3,6 @@ showexcepts/showexcepts.h
 showexcepts/showexcepts.ih
 showexcepts/asnoexcept.cc
 showexcepts/showexcepts1.cc
+fails.cc
+works.cc
 main.cc
