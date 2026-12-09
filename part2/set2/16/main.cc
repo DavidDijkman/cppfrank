@@ -1,9 +1,9 @@
-#include <stdexcept>
 #include <iostream>
 
 #include "showexcepts/showexcepts.h"
-#include "works.cc"
-#include "fails.cc"
+
+void works();
+void fails();
 
 using namespace std;
 
