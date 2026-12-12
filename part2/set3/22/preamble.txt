@@ -1,0 +1,4 @@
+We are asked to write a function caller(Base &obj) which runs Base::hello. We
+then show how to call Base::derived and explain why this is bad practise.
+
+First, the programs are made in the following way:

@@ -1,0 +1,8 @@
+We call Base::derived using:
+static_cast<Derived &>(obj).hello(); 
+
+We use a downcast here, going from the Base class to the Derived class, making
+the object of type Derived &. This is bad practice, since static_cast does not
+check if the object is actually of type Derived &. The cast still compiles
+and runs, however, the compiler cannot tell if the cast is valid making it 
+undefined behaviour.
