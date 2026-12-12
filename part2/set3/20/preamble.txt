@@ -1,0 +1,5 @@
+We are asked to use inheritance to create a class that works like std::string,
+but has an extra constructor that takes a number and a template string to 
+construct a string the template's content that number of times. We use public
+inheritance because this will allow the user to use the derived class like it
+is standard string.

@@ -6,10 +6,10 @@
 class Derived : public Base
 {
     public:                     // Version 1: Calling Derived's constructors
-        Derived();                  
-        Derived(Derived const &other);
-        Derived(Derived &&tmp);
-        ~Derived();
+        Derived();                      // derived1.cc
+        Derived(Derived const &other);  // derived2.cc
+        Derived(Derived &&tmp);         // derived3.cc
+        ~Derived();                     // destructor.cc
 
     private:
 };

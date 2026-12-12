@@ -1,0 +1,22 @@
+We are asked a few questions about using a third-party class and the concept 
+of inheritance versus composition.
+
+Problems with using private inheritance:
+When using private inheritance we have access to the protected data members
+from WIP. If the data members are subject to change this would break our 
+class. Additionally if a new member is added that has a naming conflict with
+one of OpusMagnum's members, this would also break.
+
+There is also the issue of WIP changing its size and memory layout. 
+An update to WIP potentially changes OpusMagnum's size and layout, anything 
+using the class has to be recompiled or you it might use the wrong size or 
+member offsets.
+
+Problems with using standard composition:
+The first issue is solved since only the interface of WIP is used, not the 
+protected data members. The second issue persists and changes to WIP require 
+a lot of recompilation.
+
+The solution:
+Using composition by pointer avoids the last issue. The size of a pointer is 
+fixed so changes to WIP do not affect the size or layout of OpusMagnum.

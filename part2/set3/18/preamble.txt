@@ -2,4 +2,4 @@ We are asked to design a class Base and a class Derived. We are then asked to
 examine the difference between calling Derived's constructors with calling 
 the Derived's constructor when the call matches the Base constuctor.
 
-We developped the code below.
+We developed the code below.

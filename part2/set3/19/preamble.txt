@@ -1,0 +1,18 @@
+We are asked to answer a few questions about construction/destruction ordering
+in the context of inheritance.
+
+A derived class is built on top of and depends on the structure of its base.
+When a class Derived is derived from Base the constructor of Derived is 
+called after the constructor of Base, because Derived's constructor might use
+components of Base (e.g. allocated memory). The same is true for the 
+destructor. The base needs to exist while Derived is operating. I imagine it 
+like building a tower out of blocks: you put the bottom block down first and 
+remove it last. In the example below you can see that if the order was 
+reversed the program would segfault because derived is accessing unallocated 
+memory.
+
+For the second part, the base class' destructor does not have to be called 
+explicitly because that is part of the derived class' destructor. This is 
+handled by the compiler at a class level. I imagine the compiler just adds 
+the destruction of the base class as the final part of the destructor.
+
