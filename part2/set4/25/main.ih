@@ -1,0 +1,5 @@
+#include "base/base.h"
+#include "derived/derived.h"
+#include "message/message.h"
+
+using namespace std;

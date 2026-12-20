@@ -1,0 +1,5 @@
+We are asked to alter the classes from exercise 25 to allow safe destruction.
+This is done by using a virtual destructor. We don't even have to add a 
+manual override of the destructor in the Derived class, since the default
+destructor from Derived is added to the object destructor automatically.
+This way objects bound to a 'Base' declaration can always be destroyed safely.

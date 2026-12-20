@@ -1,0 +1,7 @@
+preamble.txt
+base/base.h
+base/basedestruct.cc
+derived/derived.h
+derivedfactory.cc
+main.ih
+main.cc

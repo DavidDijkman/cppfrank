@@ -1,0 +1,6 @@
+#include <ostream>
+#include <fstream>
+
+#include "bistream/bistream.h"
+
+using namespace std;

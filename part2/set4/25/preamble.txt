@@ -1,0 +1,17 @@
+We are asked to make three classes:
+Base, which has a virtual member vHello and a member hello which calls vHello.
+Derived : public Base, which overrides vHello.
+Message, which wraps a Base member and has a public member show which calls 
+Base's hello member.
+
+With these classes we make a main function which shows that the overridden 
+virtual member is used if the wrapped member within Message was origianally 
+defined as an instance of Derived.
+
+For the question:
+two Vtables are defined, one per class that has virtual members
+(Base defines a virtual member, Derived overrides a virtual member)
+
+two v_pointers are defined, one for each constructed object containing virtual
+members. "base"'s v_pointer points to the Base class' Vtable, and "derived"'s 
+v_pointer points to the Derived class' Vtable.

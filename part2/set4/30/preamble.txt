@@ -1,0 +1,9 @@
+We are asked to create a class BiStream that works 
+exactly the same as the standard ostream would act, except it writes to 
+two buffers instead of one. The simplest way to implement this is to 
+give the BiStream an alternate stream buffer (BiStreamBuffer) that writes 
+to the two outputs.
+
+The latter is implemented by having BiStreamBuffer have no allocated buffer 
+space of its own, so all input is redirected to overflow(), a virtual member
+of streambuf. We override this overflow member to write to both ostreams.
