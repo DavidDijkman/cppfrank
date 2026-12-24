@@ -1,0 +1,44 @@
+We are asked several subquestions/exercises to answer about multiple
+inheritance.
+
+The hierarchy is the following:
+Basic   >> Deriv1   ->> Multi
+      \_>> Deriv2   /
+
+When we compile the code, we get this error:
+multi/multi1.cc: In constructor ‘Multi::Multi()’:
+multi/multi1.cc:5:38: error: ‘Basic’ is an ambiguous base of ‘Multi’
+    5 |     cout << static_cast<Basic *>(this) << '\n';
+      |                                      ^
+make: *** [Makefile:342: multi/multi1.cc.o] Error 1
+
+Multi now contains two Basic subobjects, one via Deriv1 and one via Deriv2, 
+so the compiler can't tell which one this should be converted to.
+
+
+We can prevent the error in two ways:
+1. Using virtual inheritance, which changes the deriv1 and deriv2 class lines 
+to:
+class Deriv1: public virtual Basic                      and 
+class Deriv2: public virtual Basic
+2. We can prevent ambiguity by changing the cout statement, and splitting 
+them in two lines:
+cout << static_cast<Basic *>(static_cast<Deriv1 *>(this)) << '\n';
+cout << static_cast<Basic *>(static_cast<Deriv2 *>(this)) << '\n';
+
+
+We can adjust the constructor of multi to make sure only basic(int) is called.
+Multi::Multi()
+:
+    Deriv1(5)
+{
+    cout << static_cast<Basic *>(this) << '\n';
+}
+
+
+If we want multi to use basic() and deriv1 to use basic(int), the code should
+be written as provided below. This gives the expected output:
+./main
+Basic::Basic(value)
+Basic::Basic()
+
