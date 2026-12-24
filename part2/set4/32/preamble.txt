@@ -1,0 +1,24 @@
+We are given a program pure, and are asked analyze what happens when running
+the program, and how to repair the program. 
+
+When we first compile the program, we do not run in any problems. 
+When we then run the program, we get:
+./main
+pure virtual method called
+terminate called without an active exception
+Aborted (core dumped)
+
+What happens?
+Main creates a request, constructing a Derived which is first constructed from 
+its base part. This creates the following chain:
+Base::Base()  ->  Base::prepare()  ->  v_prepare()
+
+While Base's constructor runs, the object isn't a derived yet. The vpointer 
+still refers to Base's vtable and can't reach Derived::v_prepare.
+
+We can fix this problem by not calling virtual functions from a base class 
+constructor. We remove prepare() from base/base1.cc, and instead call it in
+base/run.cc. When we adjust this, we get this output:
+Derived::v_prepare is called
+Base::run
+which is what we wanted. 
