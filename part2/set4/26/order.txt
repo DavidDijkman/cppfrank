@@ -1,7 +1,14 @@
 preamble.txt
 base/base.h
+-base/base.ih
 base/basedestruct.cc
+-base/hello.cc
+-base/vhello.cc
 derived/derived.h
-derivedfactory.cc
+-derived/derived.ih
+-derived/derived1.cc
+-derived/derived2.cc
+-derived/vhello.cc
 main.ih
+derivedfactory.cc
 main.cc
