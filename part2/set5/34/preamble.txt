@@ -1,0 +1,3 @@
+Same task as the previous exercise, but now we also report the number of times
+that the words was provided to the input stream. We can use map for this,
+since it can store a value(word) and a key(#occurences).
